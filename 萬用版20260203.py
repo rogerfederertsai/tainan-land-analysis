@@ -6,9 +6,22 @@ import folium
 import geopandas as gpd
 from streamlit_folium import st_folium
 import json
+import matplotlib.font_manager as fm
 import os
 import io
+# --- 核心修正：載入字體檔案 ---
+font_path = 'NotoSansTC-Regular.ttf'  # 確保檔案放在根目錄，檔名需一致
 
+if os.path.exists(font_path):
+    # 載入字體並設定為 Matplotlib 預設字體
+    font_prop = fm.FontProperties(fname=font_path)
+    plt.rcParams['font.sans-serif'] = [font_prop.get_name()]
+    # 這裡很關鍵：必須手動加入字體管理器
+    fm.fontManager.addfont(font_path)
+else:
+    st.warning("⚠️ 找不到字體檔案 NotoSansTC-Regular.ttf，圖表中文可能無法顯示。")
+
+plt.rcParams['axes.unicode_minus'] = False # 解決負號顯示問題
 # 1. 網頁基本設定與字體處理
 st.set_page_config(page_title="台南市房地產數據分析系統", layout="wide")
 plt.rcParams['font.sans-serif'] = ['Microsoft JhengHei'] 
